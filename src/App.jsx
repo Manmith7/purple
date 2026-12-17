@@ -1,15 +1,16 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
+import Landing from './pages/Landing/Landing.jsx'
 import Login from './pages/Login/Login.jsx'
-import Booking from './pages/Booking/Booking.jsx'
+import Bookings from './pages/Bookings/Bookings.jsx'
 
-// All screens live here. Add a new <Route> for each screen from the design.
+// One route per page. Login also contains the profile-completion step.
 export default function App() {
   return (
     <Routes>
-      <Route path="/" element={<Navigate to="/login" replace />} />
+      <Route path="/" element={<Landing />} />
       <Route path="/login" element={<Login />} />
-      <Route path="/booking" element={<Booking />} />
-      <Route path="*" element={<Navigate to="/login" replace />} />
+      <Route path="/bookings" element={<Bookings />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )
 }
