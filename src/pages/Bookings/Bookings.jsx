@@ -1,8 +1,9 @@
-// Placeholder: the Bookings screens are built next, from the Figma "Bookings" section.
+import DashboardLayout from '../../components/DashboardLayout.jsx'
+import Intro from './Intro.jsx'
+import Calls from './Calls/Calls.jsx'
+import { isBookingsSetUp } from './setup.js'
+
+// /bookings — first-time creators see the intro; after saving their hours they see their calls.
 export default function Bookings() {
-  return (
-    <main style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', fontFamily: 'var(--font-inter)' }}>
-      <h1>Bookings</h1>
-    </main>
-  )
+  return <DashboardLayout>{isBookingsSetUp() ? <Calls /> : <Intro />}</DashboardLayout>
 }
