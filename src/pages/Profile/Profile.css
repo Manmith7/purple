@@ -1,0 +1,344 @@
+/* ---------- Profile card (Inter) ---------- */
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 440px;
+  max-width: 100%;
+  margin: auto;
+  padding: 48px 40px;
+  font-family: var(--font-inter);
+  background: var(--surface-raised);
+  border: 1px solid var(--border-default);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+.profile-card__title {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: normal;
+  text-align: center;
+  color: var(--text-primary);
+}
+
+.profile-card__subtitle {
+  font-size: 14px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.profile-card__row {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.profile-field {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+}
+
+.profile-field__label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.profile-card__url {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.profile-card__button {
+  font-weight: 500;
+}
+
+.profile-card__photo-error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-error);
+}
+
+/* Username suggestions */
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.suggestions__label {
+  font-size: 12px;
+  color: #73737a;
+}
+
+.suggestions__chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f2f2f5;
+  font-size: 12px;
+  color: #17171c;
+}
+
+.suggestions__chip:hover {
+  background: #e7e7ec;
+}
+
+/* ---------- Avatar upload ---------- */
+.avatar-upload {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  flex-shrink: 0;
+}
+
+.avatar-upload__circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: #d9d9d9;
+}
+
+.avatar-upload--error .avatar-upload__circle {
+  border: 2px solid var(--border-error);
+}
+
+.avatar-upload__plus {
+  position: absolute;
+  top: 68px;
+  left: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 11px;
+  background: var(--text-primary);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text-inverse);
+}
+
+.avatar-upload--filled {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  height: auto;
+}
+
+.avatar-upload__photo {
+  width: 90px;
+  height: 90px;
+}
+
+.avatar-upload__photo img {
+  width: 84.7px;
+  height: 84.7px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.avatar-upload__replace {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: underline;
+}
+
+/* ---------- Crop photo popup ---------- */
+.crop-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  overflow-y: auto;
+  background: rgba(255, 255, 255, 0.17);
+}
+
+.crop-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 440px;
+  max-width: 100%;
+  margin: auto;
+  padding: 32px;
+  font-family: var(--font-inter);
+  background: var(--surface-raised);
+  border-radius: 20px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+}
+
+.crop-card__title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.crop-card__subtitle {
+  width: 100%;
+  font-size: 13px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.crop-card__preview {
+  position: relative;
+  width: 376px;
+  max-width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--surface-base);
+}
+
+.crop-card__preview > img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: none;
+  user-select: none;
+}
+
+.crop-card__preview--draggable {
+  cursor: grab;
+  touch-action: none;
+}
+
+.crop-card__preview--draggable:active {
+  cursor: grabbing;
+}
+
+/* White ring; everything outside it is softly washed out. */
+.crop-card__ring {
+  position: absolute;
+  top: 12.77%;
+  left: 12.77%;
+  width: 74.47%;
+  height: 74.47%;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 999px rgba(255, 255, 255, 0.2), 0 0 4px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+
+.crop-card__preview--failed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.crop-card__preview--failed p {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.crop-card__failed-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background: var(--surface-raised);
+}
+
+/* Zoom slider */
+.crop-card__zoom {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  height: 20px;
+}
+
+.crop-card__zoom input {
+  flex: 1;
+  height: 18px;
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+.crop-card__zoom input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border-default);
+}
+
+.crop-card__zoom input::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border-default);
+}
+
+.crop-card__zoom input::-webkit-slider-thumb {
+  width: 18px;
+  height: 18px;
+  margin-top: -7px;
+  border: none;
+  border-radius: 50%;
+  background: #d9d9d9;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.crop-card__zoom input::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: none;
+  border-radius: 50%;
+  background: #d9d9d9;
+}
+
+.crop-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.crop-card__cancel {
+  flex: 1;
+  padding: 14px 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.crop-card__save {
+  flex: 1;
+  font-weight: 500;
+}
+
+@media (max-width: 480px) {
+  .profile-card {
+    padding: 32px 20px;
+  }
+  .crop-card {
+    padding: 24px 16px;
+  }
+}
