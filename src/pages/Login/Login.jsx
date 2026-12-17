@@ -15,8 +15,8 @@ import './Login.css'
 
     start ──email──> password (existing account) ──> /bookings
       │                 └─ forgot ─> reset ─> inbox ─> back to password
-      ├──email──> create (new account) ──> profile ──> /bookings
-      └──phone──> otp ──> profile ──> /bookings
+      ├──email──> create (new account) ──> profile ──> /website ──> /bookings
+      └──phone──> otp ──> profile ──> /website ──> /bookings
 
   Per the design's dev note, existing users skip profile completion.
 */
@@ -66,7 +66,7 @@ export default function Login() {
       )
       break
     case 'profile':
-      card = <Profile onDone={goToDashboard} />
+      card = <Profile onDone={() => navigate('/website')} />
       break
     default:
       card = (
