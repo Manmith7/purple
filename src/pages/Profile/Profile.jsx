@@ -14,7 +14,7 @@ const ALLOWED_TYPES = ['image/png', 'image/jpeg', 'image/jpg', 'image/webp']
 const PHOTO_ERRORS = {
   required: 'A profile photo is required',
   invalid: 'Please upload a PNG or JPG image',
-  large: `Image is too large. Max size is ${MAX_SIZE_MB} MB`,
+  large: `This file is too large. Please use a PNG or JPG under ${MAX_SIZE_MB}MB.`,
 }
 
 // 3f — "Complete your profile" (photo, name and username).
