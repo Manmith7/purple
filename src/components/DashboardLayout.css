@@ -1,0 +1,334 @@
+/*
+  Layout + small building blocks shared by every dashboard page (Geist).
+*/
+.dash {
+  --ink: #18171d;
+  --muted: #8a8a96;
+  --faint: #bebdc4;
+  --line-warm: #e6e3de;
+  --chip-bg: #f5f6f9;
+  --warm-bg: #f3f2f0;
+  --amber: #b06810;
+  --amber-bg: #fff4e5;
+  --danger: #d94848;
+
+  display: flex;
+  min-height: 100vh;
+  font-family: var(--font-geist);
+  color: var(--text-primary);
+  background: #fff;
+}
+
+.dash__main {
+  flex: 1;
+  min-width: 0;
+  padding: 32px 40px 48px;
+}
+
+/* ---------- Page header ---------- */
+.page-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.page-head__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.page-head__title {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: normal;
+  color: var(--ink);
+}
+
+.page-head__subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* ---------- Buttons ---------- */
+.d-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 17px;
+  color: var(--ink);
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.d-btn:hover:not(:disabled) {
+  background: #f7f7f5;
+}
+
+.d-btn--lg {
+  padding: 11px 18px;
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.d-btn--dark {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+.d-btn--dark:hover:not(:disabled) {
+  background: #2c2b33;
+}
+
+.d-btn--danger {
+  border-color: var(--danger);
+  background: var(--danger);
+  color: #fff;
+}
+
+.d-btn--danger:hover:not(:disabled) {
+  background: #c93e3e;
+}
+
+.d-btn--danger-outline {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.d-btn:disabled {
+  border-color: #eceae7;
+  background: #eceae7;
+  color: #a09fa8;
+  cursor: default;
+}
+
+.d-btn--pill {
+  border-radius: 999px;
+}
+
+/* ---------- Chips + misc ---------- */
+.d-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--chip-bg);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 14px;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.d-chip--amber {
+  background: var(--amber-bg);
+  color: var(--amber);
+}
+
+.d-chip--white {
+  background: #fff;
+}
+
+.d-card {
+  border: 1px solid var(--border-default);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.letter-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--chip-bg);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid #d8d5cf;
+  border-radius: 5px;
+  background: #fff;
+}
+
+.checkbox--on {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.checkbox--sm {
+  width: 18px;
+  height: 18px;
+  border-width: 1px;
+}
+
+.checkbox--disabled {
+  background: var(--warm-bg);
+}
+
+/* Turns a dark icon white (for icons on dark buttons). */
+.invert {
+  filter: brightness(0) invert(1);
+}
+
+/* ---------- Modal ---------- */
+.modal-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow-y: auto;
+  background: rgba(24, 23, 29, 0.45);
+}
+
+.modal {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 560px;
+  max-width: 100%;
+  margin: auto;
+  padding: 28px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.modal--sm {
+  gap: 14px;
+  width: 440px;
+  padding: 24px;
+}
+
+.modal__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.modal__titles {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.modal__title {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 26px;
+  color: var(--ink);
+}
+
+.modal__subtitle {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.modal__close {
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--text-secondary);
+}
+
+.modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  bottom: 32px;
+  left: calc(50% + 130px);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #2e9260;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 17px;
+  color: #fff;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  animation: toast-in 0.2s ease-out;
+}
+
+.toast__action {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: underline;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+}
+
+@media (max-width: 900px) {
+  .dash {
+    flex-direction: column;
+  }
+  .sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--border-default);
+  }
+  .sidebar__spacer,
+  .sidebar__account {
+    display: none;
+  }
+  .dash__main {
+    padding: 24px 16px 40px;
+  }
+  .toast {
+    left: 50%;
+  }
+}
