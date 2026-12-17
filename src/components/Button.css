@@ -1,0 +1,39 @@
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 48px;
+  padding: 8px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.btn--primary {
+  background: var(--action-primary);
+  color: var(--text-inverse);
+}
+
+.btn--brand {
+  background: var(--action-brand);
+  color: var(--text-inverse);
+}
+
+.btn--muted {
+  background: #8a8a94;
+  color: var(--text-inverse);
+}
+
+.btn:not(:disabled):hover {
+  opacity: 0.9;
+}
+
+.btn:disabled {
+  background: var(--action-disabled-bg);
+  color: var(--action-disabled-text);
+  cursor: not-allowed;
+}

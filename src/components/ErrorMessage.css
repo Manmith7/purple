@@ -1,0 +1,14 @@
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  font-family: var(--font-inter);
+  font-size: 12px;
+  line-height: normal;
+  color: var(--error);
+}
+
+.error-message img {
+  flex-shrink: 0;
+}

@@ -1,11 +1,32 @@
 /*
-  Global styles + design tokens.
-  Colors, fonts and spacing will be filled in from the Figma file.
+  Global styles + design tokens (values taken from the Figma file).
 */
 :root {
-  --color-bg: #ffffff;
-  --color-text: #111111;
-  --font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* text */
+  --text-primary: #353241;
+  --text-secondary: #5f5f69;
+  --text-tertiary: #6c6c77;
+  --text-inverse: #ffffff;
+  --text-error: #9c2226;
+
+  /* surfaces + borders */
+  --surface-base: #f1f0ec;
+  --surface-raised: #ffffff;
+  --border-default: #e2e0e6;
+  --border-subtle: #f0eeeb;
+  --border-error: #e5484d;
+
+  /* actions */
+  --action-primary: #18171d;
+  --action-secondary: #fafaf8;
+  --action-brand: #592eff;
+  --action-disabled-bg: #e5e5e8;
+  --action-disabled-text: #a6a6ad;
+  --error: #db332e;
+
+  /* fonts */
+  --font-geist: 'Geist', system-ui, -apple-system, sans-serif;
+  --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
 *,
@@ -16,13 +37,32 @@
 
 body {
   margin: 0;
-  font-family: var(--font-family);
-  color: var(--color-text);
-  background: var(--color-bg);
+  font-family: var(--font-inter);
+  color: var(--text-primary);
+  background: #fff;
   -webkit-font-smoothing: antialiased;
+}
+
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
 }
 
 button,
 input {
   font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+}
+
+img {
+  display: block;
 }
