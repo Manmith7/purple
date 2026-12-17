@@ -1,0 +1,841 @@
+/* /bookings/availability (C5, C25–C27, C40–C42) */
+
+.avail {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1100px;
+  padding-bottom: 72px; /* room for the floating booking-link pill */
+}
+
+.avail__back {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: -4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.avail__back:hover {
+  color: var(--ink);
+}
+
+.avail__head {
+  gap: 12px;
+}
+
+.avail__timezone {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.avail__save--saving,
+.avail__save--saving:disabled {
+  border-color: #353241;
+  background: #353241;
+  color: #fff;
+}
+
+/* ---------- Tabs ---------- */
+.avail-tabs {
+  display: flex;
+  align-self: flex-start;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--border-default);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.avail-tabs__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--text-secondary);
+}
+
+.avail-tabs__tab--active {
+  background: var(--ink);
+  font-weight: 600;
+  color: #fff;
+}
+
+/* ---------- Layout ---------- */
+.avail__body {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.avail__side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 360px;
+  flex-shrink: 0;
+}
+
+.avail-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+}
+
+.avail-card__head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.avail-card__title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--ink);
+}
+
+.avail-card__title--lg {
+  font-size: 16px;
+}
+
+.avail-card__text {
+  margin-top: -4px;
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--text-secondary);
+}
+
+/* ---------- Weekly hours ---------- */
+.weekly {
+  flex: 1;
+  min-width: 0;
+  gap: 18px;
+  padding: 24px;
+}
+
+.weekly__intro {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-secondary);
+}
+
+.day-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 58px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.day-row:last-child {
+  border-bottom: none;
+}
+
+.day-row__name {
+  width: 100px;
+  flex-shrink: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.day-row--off .day-row__name {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.day-row__blocks {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.day-row__break {
+  flex-basis: 100%;
+  height: 0;
+}
+
+.day-row__off {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.time-block {
+  padding: 7px 12px;
+  border: 1px solid #d8d5cf;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 17px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.day-row__add {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.day-row__add:hover {
+  background: #f7f7f5;
+}
+
+.day-row__copy-wrap {
+  position: relative;
+}
+
+.day-row__copy {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.day-row__copy:hover:not(:disabled),
+.day-row__copy--active {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.weekly__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--chip-bg);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text-primary);
+}
+
+.weekly__note img {
+  margin-top: 2px;
+}
+
+/* Inline "add hours" editor (C25) */
+.new-block {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  border-radius: 10px;
+  background: var(--warm-bg);
+}
+
+.new-block__dash {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.new-block__ok,
+.new-block__cancel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+}
+
+.new-block__ok {
+  background: var(--ink);
+}
+
+.new-block__cancel {
+  border: 1px solid var(--line-warm);
+  background: #fff;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+/* Time dropdown */
+.time-select {
+  position: relative;
+}
+
+.time-select__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 92px;
+  padding: 7px 10px;
+  border: 1px solid var(--line-warm);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 17px;
+  color: var(--ink);
+}
+
+.time-select__button--active {
+  border: 1.5px solid var(--ink);
+  padding: 6.5px 9.5px;
+}
+
+.time-list {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 20;
+  width: 190px;
+  padding: 6px 6px 10px;
+  border: 1px solid var(--line-warm);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+}
+
+.time-list__options {
+  margin: 0;
+  padding: 0;
+  max-height: 196px;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.time-list__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink);
+  text-align: left;
+}
+
+.time-list__option:hover:not(:disabled) {
+  background: #f7f7f5;
+}
+
+.time-list__option:disabled {
+  color: var(--faint);
+  cursor: default;
+}
+
+.time-list__option--selected {
+  background: var(--warm-bg);
+  font-weight: 600;
+}
+
+.time-list__in-use {
+  font-size: 10px;
+  color: var(--faint);
+}
+
+.time-list__note {
+  margin: 6px 4px 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--muted);
+}
+
+/* Copy popover (C26) */
+.copy-pop {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 280px;
+  padding: 16px;
+  border: 1px solid var(--line-warm);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+
+.copy-pop__title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.copy-pop__hours {
+  margin-top: -4px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.copy-pop__note {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--warm-bg);
+  font-size: 11px;
+  line-height: 15px;
+  color: var(--text-secondary);
+}
+
+.copy-pop__option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  text-align: left;
+}
+
+.copy-pop__option--same {
+  color: var(--muted);
+  cursor: default;
+}
+
+.copy-pop__day {
+  flex: 1;
+}
+
+.copy-pop__hint {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.copy-pop__footnote {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.copy-pop__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* ---------- Unavailable days card ---------- */
+.day-off {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--chip-bg);
+}
+
+.day-off__date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 40px;
+}
+
+.day-off__month {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.day-off__days {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.day-off__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.day-off__note {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.day-off__sub {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.day-off__remove {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* ---------- Booking rules ---------- */
+.rule {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.rule__select {
+  appearance: none;
+  padding: 7px 28px 7px 10px;
+  border: none;
+  border-radius: 8px;
+  background: var(--chip-bg) url('../../assets/icons/caret-down-xs.svg') no-repeat right 10px center / 10px;
+  font: inherit;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.rule__reset {
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.rule__reset:disabled {
+  cursor: default;
+}
+
+/* ---------- Barter ---------- */
+.barter__status {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.barter__dot {
+  position: relative;
+  top: -2px;
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+/* ---------- Pricing tab ---------- */
+.pricing {
+  max-width: 716px;
+  gap: 18px;
+  padding: 24px;
+}
+
+.pricing__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.pricing__name {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.pricing__duration {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.pricing__input {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 10px;
+  border: 1px solid var(--line-warm);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.pricing__input input {
+  width: 72px;
+  border: none;
+  outline: none;
+  font: inherit;
+  color: var(--ink);
+}
+
+/* ---------- Add unavailable days popup (C27) ---------- */
+.cal {
+  padding: 16px;
+  border: 1px solid var(--line-warm);
+  border-radius: 12px;
+}
+
+.cal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.cal__month {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.cal__nav {
+  display: inline-flex;
+  padding: 4px;
+}
+
+.cal__nav:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.cal__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 4px;
+}
+
+.cal__weekday {
+  padding-bottom: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  text-align: center;
+}
+
+.cal__day {
+  height: 36px;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.cal__day:hover:not(:disabled) {
+  border-radius: 8px;
+  background: var(--warm-bg);
+}
+
+.cal__day--past {
+  color: var(--faint);
+  cursor: default;
+}
+
+.cal__day--blocked {
+  color: var(--muted);
+  cursor: default;
+}
+
+.cal__day--end,
+.cal__day--end:hover:not(:disabled) {
+  border-radius: 8px;
+  background: var(--ink);
+  font-weight: 600;
+  color: #fff;
+}
+
+.cal__day--start,
+.cal__day--start:hover:not(:disabled) {
+  border-radius: 8px 0 0 8px;
+}
+
+.cal__day--finish,
+.cal__day--finish:hover:not(:disabled) {
+  border-radius: 0 8px 8px 0;
+}
+
+.cal__day--mid,
+.cal__day--mid:hover:not(:disabled) {
+  border-radius: 0;
+  background: var(--border-default);
+  font-weight: 600;
+}
+
+.cal__caption {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.days-off__summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--warm-bg);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.days-off__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.days-off__label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.days-off__input {
+  padding: 10px 12px;
+  border: 1px solid var(--line-warm);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  outline: none;
+}
+
+.days-off__input:focus {
+  border-color: var(--ink);
+}
+
+.days-off__warning {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--amber-bg);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.days-off__warning-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--amber);
+}
+
+.days-off__call strong {
+  margin-right: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.days-off__warning-text {
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--amber);
+}
+
+/* ---------- Unsaved changes popup (C41 / C42) ---------- */
+.modal__title--sm {
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.unsaved__text {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-secondary);
+}
+
+.unsaved__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.unsaved__stay {
+  align-self: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---------- Floating booking-link pill ---------- */
+.link-pill {
+  position: fixed;
+  right: 32px;
+  bottom: 24px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px 8px 16px;
+  border: 1px solid var(--border-default);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+}
+
+.link-pill__text {
+  display: flex;
+  flex-direction: column;
+  margin-right: 4px;
+}
+
+.link-pill__label {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.link-pill__url {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+@media (max-width: 1100px) {
+  .avail__body {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .avail__side {
+    width: auto;
+  }
+}
+
+@media (max-width: 900px) {
+  .avail__head {
+    flex-wrap: wrap;
+  }
+  .day-row {
+    gap: 10px;
+  }
+  .day-row__name {
+    width: 76px;
+  }
+  .link-pill {
+    right: 16px;
+    left: 16px;
+  }
+}
